@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba de diagnóstico - Lengua Castellana y Literatura 4.º Primaria</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#20304a;
+      --muted:#6d7a91;
+      --accent:#2b6cb0;
+      --accent2:#3182ce;
+      --ok:#2f855a;
+      --warn:#b7791f;
+      --bad:#c53030;
+      --line:#d8e1ee;
+      --soft:#eef4fb;
+      --shadow:0 10px 28px rgba(31,54,88,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#edf4ff 0%,var(--bg) 160px);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    .hero{
+      background:linear-gradient(135deg,#2b6cb0,#63b3ed);
+      color:#fff;padding:28px;border-radius:24px;box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0 0 8px;font-size:2rem}
+    .hero p{margin:0;line-height:1.55;max-width:850px}
+    .meta{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px
+    }
+    .panel,.card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .panel{padding:18px}
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;margin-top:22px}
+    .sidebar{position:sticky;top:18px;height:fit-content}
+    .sidebar h3{margin:0 0 14px}
+    .nav-btn{
+      width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:14px;
+      margin:8px 0;cursor:pointer;font-weight:600;color:var(--ink)
+    }
+    .nav-btn.active{background:var(--soft);border-color:#9ec2e6;color:var(--accent)}
+    .small{font-size:.93rem;color:var(--muted)}
+    .section{display:none}
+    .section.active{display:block}
+    .card{padding:22px;margin-bottom:18px}
+    h2{margin-top:0}
+    h3{margin-bottom:8px}
+    .tag{display:inline-block;background:#e8f1fb;color:var(--accent);padding:6px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+    .question{padding:16px;border:1px solid var(--line);border-radius:16px;margin:16px 0;background:#fcfdff}
+    .question p{margin-top:0}
+    label.option{display:block;padding:9px 10px;border-radius:12px;margin:8px 0;border:1px solid transparent;cursor:pointer}
+    label.option:hover{background:#f7fbff;border-color:#d8e8f7}
+    input[type="text"], textarea, select{
+      width:100%;padding:12px 13px;border:1px solid #c9d5e6;border-radius:12px;font:inherit;background:#fff
+    }
+    textarea{min-height:110px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    button.primary, button.secondary{
+      border:none;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer
+    }
+    button.primary{background:var(--accent);color:#fff}
+    button.secondary{background:#edf2f7;color:var(--ink)}
+    .reading{
+      padding:18px;border-radius:18px;background:#f8fbff;border:1px solid #dbe8f5;line-height:1.7
+    }
+    .movie-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:14px}
+    .poster{
+      border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+    .poster-art{
+      aspect-ratio:3/4;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between
+    }
+    .poster:nth-child(1) .poster-art{background:linear-gradient(180deg,#1a365d,#2b6cb0 60%,#90cdf4)}
+    .poster:nth-child(2) .poster-art{background:linear-gradient(180deg,#742a2a,#c05621 60%,#f6ad55)}
+    .poster:nth-child(3) .poster-art{background:linear-gradient(180deg,#234e52,#2f855a 60%,#9ae6b4)}
+    .poster h4{font-size:1.5rem;margin:8px 0}
+    .poster .info{padding:14px;font-size:.95rem;line-height:1.6}
+    .poster .badge{display:inline-block;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;font-weight:700;font-size:.84rem}
+    .result{
+      padding:18px;border-radius:16px;background:#f8fbff;border:1px solid var(--line)
+    }
+    .score{font-size:2rem;font-weight:800;color:var(--accent);margin:10px 0}
+    .correct{color:var(--ok);font-weight:700}
+    .incorrect{color:var(--bad);font-weight:700}
+    .hint{font-size:.92rem;color:var(--muted)}
+    .footer-note{margin-top:18px;padding:14px;border-left:4px solid var(--warn);background:#fffaf0;border-radius:10px}
+    @media (max-width: 900px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{position:static}
+      .row{grid-template-columns:1fr}
+    }
+    @media print{
+      .sidebar,.btns,.hero .small-print{display:none!important}
+      body{background:#fff}
+      .wrap{max-width:none}
+      .section{display:block!important}
+      .card,.panel,.hero{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag">Lengua Castellana y Literatura · 4.º de Primaria</div>
+      <h1>Plataforma de prueba de diagnóstico</h1>
+      <p>Versión digital inspirada en una prueba diagnóstica escolar. Incluye comprensión lectora, vocabulario, gramática, expresión escrita y una actividad adicional de <strong>cine</strong> en la que el alumnado debe leer carteles y localizar información relevante.</p>
+      <div class="meta">
+        <div class="panel"><strong>Curso</strong><br><span class="small">4.º de Educación Primaria</span></div>
+        <div class="panel"><strong>Áreas evaluadas</strong><br><span class="small">Comprensión, vocabulario, gramática y escritura</span></div>
+        <div class="panel"><strong>Actividad extra</strong><br><span class="small">Lectura de carteles de cine</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar panel">
+        <h3>Bloques</h3>
+        <button class="nav-btn active" data-target="inicio">Inicio</button>
+        <button class="nav-btn" data-target="lectura">1. Comprensión lectora</button>
+        <button class="nav-btn" data-target="vocabulario">2. Vocabulario</button>
+        <button class="nav-btn" data-target="gramatica">3. Gramática</button>
+        <button class="nav-btn" data-target="cine">4. Actividad de cine</button>
+        <button class="nav-btn" data-target="escritura">5. Expresión escrita</button>
+        <button class="nav-btn" data-target="resultado">Resultados</button>
+        <p class="small" style="margin-top:16px">Puedes usar esta plataforma en pantalla o imprimirla desde el navegador.</p>
+      </aside>
+
+      <main>
+        <section id="inicio" class="section active">
+          <div class="card">
+            <h2>Instrucciones</h2>
+            <ol>
+              <li>Lee con atención cada texto y cada pregunta.</li>
+              <li>Marca la respuesta correcta o escribe tu respuesta en el espacio indicado.</li>
+              <li>En la actividad de cine, observa los carteles y busca la información que se pide.</li>
+              <li>Al final, pulsa <strong>“Corregir prueba”</strong> para obtener una puntuación orientativa.</li>
+            </ol>
+            <div class="footer-note">
+              Esta versión mantiene un formato de plataforma diagnóstica escolar, pero <strong>no puedo garantizar que sea exactamente igual al enlace</strong> porque ese artefacto no ha sido accesible desde aquí. Sí te entrego una réplica funcional muy cercana, editable y lista para usar.
+            </div>
+          </div>
+        </section>
+
+        <section id="lectura" class="section">
+          <div class="card">
+            <h2>1. Comprensión lectora</h2>
+            <div class="reading">
+              <h3>La biblioteca del barrio</h3>
+              <p>Todos los miércoles por la tarde, Lucía acompaña a su abuelo a la biblioteca del barrio. Mientras el abuelo devuelve los libros que ha leído, Lucía recorre las estanterías infantiles en busca de nuevas historias. Le gustan especialmente los libros de aventuras, porque en ellos siempre descubre lugares sorprendentes y personajes valientes.</p>
+              <p>La bibliotecaria, que se llama Marta, conoce muy bien a Lucía. Por eso, cada semana le recomienda una lectura distinta. A veces le enseña cuentos ilustrados y otras veces novelas cortas. Cuando termina de elegir, Lucía se sienta en una mesa junto a la ventana y empieza a leer las primeras páginas.</p>
+              <p>Antes de marcharse, Lucía anota en una libreta el título del libro elegido y la fecha de devolución. Así recuerda cuándo debe devolverlo y puede organizar mejor sus lecturas. Gracias a esa costumbre, nunca se retrasa y siempre tiene preparada una nueva visita a la biblioteca.</p>
+            </div>
+
+            <div class="question">
+              <p><strong>1.</strong> ¿Cuándo va Lucía a la biblioteca?</p>
+              <label class="option"><input type="radio" name="q1" value="a"> Los lunes por la mañana.</label>
+              <label class="option"><input type="radio" name="q1" value="b"> Los miércoles por la tarde.</label>
+              <label class="option"><input type="radio" name="q1" value="c"> Los sábados por la noche.</label>
+            </div>
+
+            <div class="question">
+              <p><strong>2.</strong> ¿Qué tipo de libros le gustan más a Lucía?</p>
+              <label class="option"><input type="radio" name="q2" value="a"> Los diccionarios.</label>
+              <label class="option"><input type="radio" name="q2" value="b"> Los libros de aventuras.</label>
+              <label class="option"><input type="radio" name="q2" value="c"> Los periódicos.</label>
+            </div>
+
+            <div class="question">
+              <p><strong>3.</strong> ¿Para qué anota Lucía el título del libro y la fecha de devolución?</p>
+              <input type="text" id="q3" placeholder="Escribe una respuesta breve" />
+            </div>
+          </div>
+        </section>
+
+        <section id="vocabulario" class="section">
+          <div class="card">
+            <h2>2. Vocabulario</h2>
+            <div class="question">
+              <p><strong>4.</strong> En el texto, la palabra <em>recorre</em> significa:</p>
+              <label class="option"><input type="radio" name="q4" value="a"> Rompe.</label>
+              <label class="option"><input type="radio" name="q4" value="b"> Camina o pasa por un lugar.</label>
+              <label class="option"><input type="radio" name="q4" value="c"> Esconde.</label>
+            </div>
+            <div class="question">
+              <p><strong>5.</strong> Escribe un sinónimo de <em>valientes</em>.</p>
+              <input type="text" id="q5" placeholder="Ejemplo: ..." />
+            </div>
+            <div class="question">
+              <p><strong>6.</strong> Completa la frase con la palabra adecuada:</p>
+              <p><em>La bibliotecaria le __________ un libro nuevo cada semana.</em></p>
+              <select id="q6">
+                <option value="">Selecciona una opción</option>
+                <option value="presta">presta</option>
+                <option value="salta">salta</option>
+                <option value="pinta">pinta</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section id="gramatica" class="section">
+          <div class="card">
+            <h2>3. Gramática</h2>
+            <div class="question">
+              <p><strong>7.</strong> Señala la oración escrita correctamente.</p>
+              <label class="option"><input type="radio" name="q7" value="a"> lucía visita la biblioteca.</label>
+              <label class="option"><input type="radio" name="q7" value="b"> Lucía visita la biblioteca.</label>
+              <label class="option"><input type="radio" name="q7" value="c"> Lucía visita la biblioteca</label>
+            </div>
+            <div class="question">
+              <p><strong>8.</strong> En la oración <em>“Marta recomienda una lectura distinta”</em>, la palabra <strong>Marta</strong> es:</p>
+              <label class="option"><input type="radio" name="q8" value="a"> un verbo</label>
+              <label class="option"><input type="radio" name="q8" value="b"> un nombre propio</label>
+              <label class="option"><input type="radio" name="q8" value="c"> un adjetivo</label>
+            </div>
+            <div class="question">
+              <p><strong>9.</strong> Ordena estas palabras para formar una oración con sentido.</p>
+              <p><em>ventana / junto / Lucía / la / se sienta / a</em></p>
+              <input type="text" id="q9" placeholder="Escribe la oración ordenada" />
+            </div>
+          </div>
+        </section>
+
+        <section id="cine" class="section">
+          <div class="card">
+            <h2>4. Actividad de cine: leer carteles e información</h2>
+            <p>Observa los siguientes carteles de cine y responde a las preguntas usando la información que aparece en ellos.</p>
+
+            <div class="movie-grid">
+              <article class="poster">
+                <div class="poster-art">
+                  <div>
+                    <span class="badge">Aventura</span>
+                    <h4>La isla del faro</h4>
+                    <div>Un misterio entre olas, mapas y secretos.</div>
+                  </div>
+                  <div>
+                    <strong>Sábado · 17:30</strong><br>
+                    Cine Sol · Sala 2
+                  </div>
+                </div>
+                <div class="info">
+                  <strong>Duración:</strong> 92 min<br>
+                  <strong>Edad recomendada:</strong> +7<br>
+                  <strong>Precio:</strong> 5 €<br>
+                  <strong>Promoción:</strong> palomitas pequeñas gratis
+                </div>
+              </article>
+
+              <article class="poster">
+                <div class="poster-art">
+                  <div>
+                    <span class="badge">Animación</span>
+                    <h4>Robot en apuros</h4>
+                    <div>Una historia divertida sobre amistad y trabajo en equipo.</div>
+                  </div>
+                  <div>
+                    <strong>Domingo · 12:00</strong><br>
+                    Cine Estrella · Sala 1
+                  </div>
+                </div>
+                <div class="info">
+                  <strong>Duración:</strong> 80 min<br>
+                  <strong>Edad recomendada:</strong> Todos los públicos<br>
+                  <strong>Precio:</strong> 4 €<br>
+                  <strong>Promoción:</strong> descuento familiar del 20 %
+                </div>
+              </article>
+
+              <article class="poster">
+                <div class="poster-art">
+                  <div>
+                    <span class="badge">Naturaleza</span>
+                    <h4>El bosque canta</h4>
+                    <div>Documental para descubrir animales, sonidos y paisajes.</div>
+                  </div>
+                  <div>
+                    <strong>Viernes · 18:15</strong><br>
+                    Cine Luna · Sala 3
+                  </div>
+                </div>
+                <div class="info">
+                  <strong>Duración:</strong> 65 min<br>
+                  <strong>Edad recomendada:</strong> +6<br>
+                  <strong>Precio:</strong> 3 €<br>
+                  <strong>Promoción:</strong> entrada doble para docentes
+                </div>
+              </article>
+            </div>
+
+            <div class="question">
+              <p><strong>10.</strong> ¿Qué película dura menos tiempo?</p>
+              <label class="option"><input type="radio" name="q10" value="a"> La isla del faro</label>
+              <label class="option"><input type="radio" name="q10" value="b"> Robot en apuros</label>
+              <label class="option"><input type="radio" name="q10" value="c"> El bosque canta</label>
+            </div>
+
+            <div class="question">
+              <p><strong>11.</strong> ¿Cuál es la película más barata?</p>
+              <input type="text" id="q11" placeholder="Escribe el título de la película" />
+            </div>
+
+            <div class="question">
+              <p><strong>12.</strong> Si una familia busca una película para todos los públicos y además quiere descuento familiar, ¿cuál debería elegir?</p>
+              <label class="option"><input type="radio" name="q12" value="a"> La isla del faro</label>
+              <label class="option"><input type="radio" name="q12" value="b"> Robot en apuros</label>
+              <label class="option"><input type="radio" name="q12" value="c"> El bosque canta</label>
+            </div>
+
+            <div class="question">
+              <p><strong>13.</strong> ¿En qué cine y en qué sala se proyecta <em>La isla del faro</em>?</p>
+              <input type="text" id="q13" placeholder="Ejemplo: Cine... · Sala..." />
+            </div>
+          </div>
+        </section>
+
+        <section id="escritura" class="section">
+          <div class="card">
+            <h2>5. Expresión escrita</h2>
+            <div class="question">
+              <p><strong>14.</strong> Escribe entre 4 y 6 líneas recomendando una de las películas del apartado anterior. Debes indicar <strong>título</strong>, <strong>horario</strong> y <strong>una razón</strong> por la que te parece interesante.</p>
+              <textarea id="q14" placeholder="Escribe aquí tu recomendación..."></textarea>
+              <p class="hint">Esta actividad requiere corrección del profesorado.</p>
+            </div>
+            <div class="btns">
+              <button class="primary" id="gradeBtn">Corregir prueba</button>
+              <button class="secondary" id="printBtn">Imprimir / Guardar en PDF</button>
+              <button class="secondary" id="resetBtn">Reiniciar respuestas</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultado" class="section">
+          <div class="card">
+            <h2>Resultados</h2>
+            <div id="resultBox" class="result">
+              <p>Aún no has corregido la prueba.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.section');
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    });
+
+    function getRadio(name){
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : '';
+    }
+    function norm(t){
+      return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+    }
+    function includesAny(text, arr){
+      return arr.some(a => text.includes(a));
+    }
+
+    document.getElementById('gradeBtn').addEventListener('click', () => {
+      let score = 0;
+      let total = 13;
+      const feedback = [];
+
+      const answers = {
+        q1: getRadio('q1') === 'b',
+        q2: getRadio('q2') === 'b',
+        q3: (() => {
+          const t = norm(document.getElementById('q3').value);
+          return includesAny(t, ['recordar cuando debe devolverlo', 'recordar la fecha de devolucion', 'para no retrasarse', 'para organizar mejor sus lecturas', 'para recordar el titulo y la fecha']);
+        })(),
+        q4: getRadio('q4') === 'b',
+        q5: (() => {
+          const t = norm(document.getElementById('q5').value);
+          return includesAny(t, ['valerosos','atrevidos','audaces','bravos']);
+        })(),
+        q6: document.getElementById('q6').value === 'presta',
+        q7: getRadio('q7') === 'b',
+        q8: getRadio('q8') === 'b',
+        q9: (() => {
+          const t = norm(document.getElementById('q9').value).replace(/[.]/g,'');
+          return t === 'lucia se sienta junto a la ventana' || t === 'lucia se sienta a la ventana junto';
+        })(),
+        q10: getRadio('q10') === 'c',
+        q11: (() => {
+          const t = norm(document.getElementById('q11').value);
+          return t === 'el bosque canta';
+        })(),
+        q12: getRadio('q12') === 'b',
+        q13: (() => {
+          const t = norm(document.getElementById('q13').value);
+          return t.includes('cine sol') && t.includes('sala 2');
+        })(),
+      };
+
+      Object.entries(answers).forEach(([k,v],i)=>{
+        if(v){ score++; feedback.push(`<div class="correct">Pregunta ${i+1}: correcta</div>`); }
+        else{ feedback.push(`<div class="incorrect">Pregunta ${i+1}: revisar</div>`); }
+      });
+
+      const q14Text = document.getElementById('q14').value.trim();
+      const writingNote = q14Text.length > 0
+        ? 'La pregunta 14 está respondida y necesita corrección del profesorado.'
+        : 'La pregunta 14 está en blanco.';
+
+      const pct = Math.round((score/total)*100);
+      let level = 'En proceso';
+      if (pct >= 85) level = 'Excelente';
+      else if (pct >= 70) level = 'Adecuado';
+      else if (pct >= 50) level = 'Básico';
+
+      document.getElementById('resultBox').innerHTML = `
+        <div class="score">${score} / ${total}</div>
+        <p><strong>Nivel orientativo:</strong> ${level}</p>
+        <p class="small">La puntuación automática incluye las preguntas cerradas y de respuesta breve. La expresión escrita debe revisarla el docente.</p>
+        <hr style="border:none;border-top:1px solid #d8e1ee;margin:16px 0">
+        ${feedback.join('')}
+        <hr style="border:none;border-top:1px solid #d8e1ee;margin:16px 0">
+        <p><strong>Expresión escrita:</strong> ${writingNote}</p>
+      `;
+
+      navButtons.forEach(b => b.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      document.querySelector('[data-target="resultado"]').classList.add('active');
+      document.getElementById('resultado').classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+      document.querySelectorAll('input[type="text"], textarea').forEach(i => i.value = '');
+      document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+      document.getElementById('resultBox').innerHTML = '<p>Aún no has corregido la prueba.</p>';
+      navButtons.forEach(b => b.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      document.querySelector('[data-target="inicio"]').classList.add('active');
+      document.getElementById('inicio').classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
